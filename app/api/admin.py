@@ -8,11 +8,20 @@ from app.database.mysql import get_db
 from app.models.log import StudentNeedSummary, ConversationLog
 from app.models.crawled import CrawledDocument
 from app.rag.incremental_indexer import index_single_document
+from app.core.security import ServicePrincipal, require_admin_principal
+from app.governance.audit import add_audit_event
+from app.core.config import settings
+from app.services.knowledge_governance import knowledge_review_sla_summary, review_queue_item
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_admin_principal)])
 
-# TODO: 预留后续认证与权限管控的扩展空间
-# def verify_admin(token: str = Depends(oauth2_scheme)): ...
+
+@router.get("/knowledge/review-sla")
+def get_knowledge_review_sla(db: Session = Depends(get_db)):
+    return knowledge_review_sla_summary(
+        db,
+        review_sla_hours=settings.KNOWLEDGE_REVIEW_SLA_HOURS,
+    )
 
 
 @router.get("/needs/recent")
@@ -64,26 +73,23 @@ def get_crawled_pending(
     )
     return {
         "total": db.query(CrawledDocument).filter(CrawledDocument.status == status).count(),
+        "review_sla_hours": settings.KNOWLEDGE_REVIEW_SLA_HOURS,
         "data": [
-            {
-                "id": d.id,
-                "title": d.title,
-                "content_preview": d.content[:200] if d.content else "",
-                "source_url": d.source_url,
-                "source_type": d.source_type,
-                "source_tier": d.source_tier,
-                "hash_id": d.hash_id,
-                "status": d.status,
-                "crawled_at": d.crawled_at.isoformat() if d.crawled_at else None,
-                "reviewed_at": d.reviewed_at.isoformat() if d.reviewed_at else None,
-            }
-            for d in docs
+            review_queue_item(
+                document,
+                review_sla_hours=settings.KNOWLEDGE_REVIEW_SLA_HOURS,
+            )
+            for document in docs
         ],
     }
 
 
 @router.post("/crawled/{doc_id}/approve")
-def approve_crawled_document(doc_id: int, db: Session = Depends(get_db)):
+def approve_crawled_document(
+    doc_id: int,
+    db: Session = Depends(get_db),
+    principal: ServicePrincipal = Depends(require_admin_principal),
+):
     doc = db.query(CrawledDocument).filter(CrawledDocument.id == doc_id).first()
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
@@ -91,23 +97,45 @@ def approve_crawled_document(doc_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail=f"Cannot approve document with status '{doc.status}'")
     doc.status = "approved"
     doc.reviewed_at = datetime.now()
+    add_audit_event(
+        db,
+        actor_id=principal.actor_id,
+        action="knowledge.approve",
+        resource_type="crawled_document",
+        resource_id=doc_id,
+    )
     db.commit()
     return {"message": "Document approved", "id": doc_id, "status": doc.status}
 
 
 @router.post("/crawled/{doc_id}/reject")
-def reject_crawled_document(doc_id: int, db: Session = Depends(get_db)):
+def reject_crawled_document(
+    doc_id: int,
+    db: Session = Depends(get_db),
+    principal: ServicePrincipal = Depends(require_admin_principal),
+):
     doc = db.query(CrawledDocument).filter(CrawledDocument.id == doc_id).first()
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
     doc.status = "rejected"
     doc.reviewed_at = datetime.now()
+    add_audit_event(
+        db,
+        actor_id=principal.actor_id,
+        action="knowledge.reject",
+        resource_type="crawled_document",
+        resource_id=doc_id,
+    )
     db.commit()
     return {"message": "Document rejected", "id": doc_id, "status": doc.status}
 
 
 @router.post("/crawled/{doc_id}/index")
-def index_crawled_document(doc_id: int, db: Session = Depends(get_db)):
+def index_crawled_document(
+    doc_id: int,
+    db: Session = Depends(get_db),
+    principal: ServicePrincipal = Depends(require_admin_principal),
+):
     doc = db.query(CrawledDocument).filter(CrawledDocument.id == doc_id).first()
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
@@ -116,6 +144,14 @@ def index_crawled_document(doc_id: int, db: Session = Depends(get_db)):
 
     success = index_single_document(doc_id)
     if success:
+        add_audit_event(
+            db,
+            actor_id=principal.actor_id,
+            action="knowledge.index",
+            resource_type="crawled_document",
+            resource_id=doc_id,
+        )
+        db.commit()
         return {"message": "Document indexed into ChromaDB", "id": doc_id, "status": "indexed"}
     else:
         raise HTTPException(status_code=500, detail="Failed to index document into ChromaDB")

@@ -1,8 +1,30 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+from sqlalchemy import text
 
 from app.core.config import settings
+from app.database.mysql import engine
+from app.observability.metrics import request_metrics
+from app.platform.cache import rag_cache
 
 router = APIRouter()
+
+
+@router.get("/health")
+def health_check():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Database health check failed") from exc
+    return {"status": "ok", "database": "ok"}
+
+
+@router.get("/metrics")
+def get_metrics():
+    return {
+        "http": request_metrics.snapshot(),
+        "cache": {"rag": rag_cache.snapshot()},
+    }
 
 
 @router.get("/capabilities")

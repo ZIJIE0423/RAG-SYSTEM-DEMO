@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database.mysql import get_db
+from app.core.security import UserPrincipal, enforce_user_identity, optional_user_principal
 from app.models.planning import ProgrammeVersion, StudentProfile
 from app.schemas.planning import (
     ProgrammeOptionView,
@@ -46,8 +47,10 @@ def list_programmes(
     tenant_id: str,
     grade: str | None = None,
     major: str | None = Query(default=None, max_length=255),
+    principal: UserPrincipal | None = Depends(optional_user_principal),
     db: Session = Depends(get_db),
 ):
+    tenant_id, _ = enforce_user_identity(principal, tenant_id=tenant_id)
     programmes = (
         db.query(ProgrammeVersion)
         .filter(
@@ -87,8 +90,13 @@ def list_programmes(
 def get_profile(
     tenant_id: str,
     user_id: str,
+    principal: UserPrincipal | None = Depends(optional_user_principal),
     db: Session = Depends(get_db),
 ):
+    tenant_id, resolved_user_id = enforce_user_identity(
+        principal, tenant_id=tenant_id, user_id=user_id
+    )
+    user_id = resolved_user_id or user_id
     profile = (
         db.query(StudentProfile)
         .filter(
@@ -116,8 +124,14 @@ def get_profile(
 @router.put("/profile", response_model=StudentProfileView)
 def save_profile(
     payload: StudentProfileUpsert,
+    principal: UserPrincipal | None = Depends(optional_user_principal),
     db: Session = Depends(get_db),
 ):
+    enforce_user_identity(
+        principal,
+        tenant_id=payload.tenant_id,
+        user_id=payload.user_id,
+    )
     programme = (
         db.query(ProgrammeVersion)
         .filter(

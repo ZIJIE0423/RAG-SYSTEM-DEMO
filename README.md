@@ -1,6 +1,6 @@
 # WeOUC 智能选课知识与对话平台
 
-本项目是面向中国海洋大学学生的智能选课知识与决策辅助平台。后端基于 FastAPI、LangGraph、Chroma 和 Qwen3.7-max，将结构化课程事实、培养方案、选课规则与经审核的学生经验组合到统一问答链路；前端提供可运行的高保真交互原型，用于验证学生信息确认、对话咨询、课程方案、来源追溯和经验投稿等完整流程。
+本项目是面向中国海洋大学学生的智能选课知识与决策辅助平台。后端基于 FastAPI、LangGraph、SQLAlchemy 与 Chroma，将结构化课程事实、培养方案、选课规则与经审核的学生经验组合到统一问答链路；模型和嵌入服务均可通过环境变量配置，默认可在无模型密钥的确定性模式下运行。前端提供可运行的 H5 原型，用于验证学生信息确认、对话咨询、课程方案与来源追溯流程。
 
 平台只提供选课前的信息解释与决策参考，不代替教务系统执行选课、退课或成绩操作，也不会收集或保存教务系统密码。
 
@@ -10,9 +10,27 @@
 - **数据与知识库**：课程数据导入、Markdown 文档切分、ChromaDB 索引和增量更新。
 - **评测与需求沉淀**：路由、拒答和关键词命中评测，对话日志脱敏与学生需求标签提取。
 - **采集与审核**：官方公告和公开学生评价采集、人工审核及审核后增量入库。
+- **可信与运行保障**：请求追踪、统一错误协议、服务令牌与用户身份校验、审计日志、限流、RAG 缓存、幂等接入和审核 SLA 统计。
 - **高保真前端原型**：学生信息确认、培养方案匹配、对话咨询、需求条件确认、课程方案卡、课程详情、依据抽屉、课表授权、结构化反馈和“我的”。
 
 产品介绍文档见 [`docs/WeOUC智能选课知识与对话平台_产品介绍.pdf`](docs/WeOUC智能选课知识与对话平台_产品介绍.pdf)。
+
+当前版本的运行方式、验收边界和上线前事项见 [`docs/运行与验收手册.md`](docs/运行与验收手册.md)。
+
+## 当前验收基线
+
+使用本地 SQLite、合成课程数据与离线向量库执行 `scripts/verify.ps1` 的结果：
+
+| 项目 | 当前结果 |
+| --- | ---: |
+| 自动化测试 | 33 项通过 |
+| 结构化课程事实评测 | 160/160 |
+| 缺失事实拒答评测 | 40/40 |
+| SQL 查询 P95 | 0.63 ms |
+| 安全与边界评测 | 6/6 |
+| 离线 RAG 评测 | 5/5 |
+
+这些结果是本地功能基线，不代表真实授权数据覆盖率、生产 QPS、并发容量或真实模型端到端延迟。
 
 ## 项目结构
 
@@ -46,8 +64,8 @@ Course-selection-chat-main/
 1. **多格式数据导入**：支持从 `.md` 表格等格式的官方数据文件解析并规范化课程事实数据。
 2. **关系型数据库结构**：利用 SQLAlchemy 管理课程实体(`Course`)与相关约束(`CourseRequirement`)，持久化至关系型数据库。
 3. **结构化查询与规划工作流**：第一阶段针对课程代码、学分、课程名称、教学班和培养方案约束，使用关系型数据库查询与确定性筛选；不要求构建或调用 RAG。
-4. **实时流式响应**：基于 SSE 提供流式回复接口，展示深度思考大模型（Qwen3.7-max）的推理过程和回答。
-5. **精准信息溯源**：在 API 响应中明确标识 `route`（路由节点）、`source_type`（数据源）以及 `evidence`（佐证数据），保障无幻觉回答。
+4. **实时流式响应**：基于 SSE 提供流式回答；在确定性模式或证据不足时不依赖模型调用。
+5. **精准信息溯源与拒答**：在 API 响应中明确标识 `route`（路由节点）、`source_type`（数据源）与结构化 `evidence`；证据不足或置信度低时统一拒答，不将推断伪装成事实。
 
 ## 第二阶段功能特性
 
@@ -85,21 +103,18 @@ Course-selection-chat-main/
 .\start_demo.ps1
 ```
 
-脚本会同步锁定依赖、初始化独立的 `demo_course_db.sqlite`、导入演示培养方案和活动课程快照，并在 `8000` 端口同时启动 API 与 H5。随后访问 `http://127.0.0.1:8000/prototype/`。再次启动会幂等复用演示数据；若依赖已经同步，可用 `.\start_demo.ps1 -SkipSync` 加快启动。脚本默认自动读取本地 `.env` 中已配置的模型；如需完全离线的结构化演示，可使用 `.\start_demo.ps1 -SkipSync -Deterministic`。
+脚本会同步锁定依赖、初始化独立的 `demo_course_db.sqlite`、导入演示培养方案和活动课程快照，并在 `8000` 端口同时启动 API 与 H5。随后访问 `http://127.0.0.1:8000/prototype/`。再次启动会幂等复用演示数据；若依赖已经同步，可用 `.\start_demo.ps1 -SkipSync` 加快启动。默认使用确定性 Demo 模式；本地 `.env` 配好模型后，可使用 `.\start_demo.ps1 -SkipSync -UseConfiguredModel` 显式启用模型调用。
 
 演示课程和培养方案位于 `demo_data/`，均明确标记为样例数据。可在“历史课表”页面上传 `demo_data/history.csv`，完整体验上传确认、已修排除、自然语言筛选和真实课程详情。
 
 ### 1. 环境准备
 
-本项目采用 `conda` 隔离 Python 版本，使用 `uv` 极速管理依赖。
+项目使用 `uv` 管理依赖；可使用任意 Python 3.12 环境，无需 Conda。
 
 ```bash
-# 创建虚拟环境
-conda create -y -n rag_course_system python=3.12
-conda activate rag_course_system
-
-# 安装依赖项与 Playwright 内核
+# 安装锁定依赖；首次使用 uv 会自动创建 .venv
 uv sync
+# 仅在需要运行获授权的 Playwright 采集任务时安装浏览器内核
 uv run playwright install
 ```
 
@@ -177,10 +192,12 @@ uv run python app/tasks/weekly_crawl.py
 
 ### 7. 查看待审核内容
 
+管理接口必须配置 `ADMIN_TOKEN` 并在请求中传入 `X-Admin-Token`：
+
 启动服务后，使用以下命令查看待审核的采集内容：
 
 ```bash
-curl http://localhost:8000/api/v1/admin/crawled/pending
+curl -H "X-Admin-Token: <ADMIN_TOKEN>" http://localhost:8000/api/v1/admin/crawled/pending
 ```
 
 响应示例：
@@ -198,7 +215,9 @@ curl http://localhost:8000/api/v1/admin/crawled/pending
       "hash_id": "a1b2c3...",
       "status": "pending",
       "crawled_at": "2024-02-15T10:30:00",
-      "reviewed_at": null
+      "reviewed_at": null,
+      "review_deadline": "2024-02-15T22:30:00+00:00",
+      "is_review_overdue": false
     }
   ]
 }
@@ -209,19 +228,19 @@ curl http://localhost:8000/api/v1/admin/crawled/pending
 #### 审核通过
 
 ```bash
-curl -X POST http://localhost:8000/api/v1/admin/crawled/1/approve
+curl -X POST -H "X-Admin-Token: <ADMIN_TOKEN>" http://localhost:8000/api/v1/admin/crawled/1/approve
 ```
 
 #### 驳回内容
 
 ```bash
-curl -X POST http://localhost:8000/api/v1/admin/crawled/1/reject
+curl -X POST -H "X-Admin-Token: <ADMIN_TOKEN>" http://localhost:8000/api/v1/admin/crawled/1/reject
 ```
 
 #### 触发索引更新
 
 ```bash
-curl -X POST http://localhost:8000/api/v1/admin/crawled/1/index
+curl -X POST -H "X-Admin-Token: <ADMIN_TOKEN>" http://localhost:8000/api/v1/admin/crawled/1/index
 ```
 
 ### 9. 启动服务
@@ -333,7 +352,10 @@ uv run python app/eval/run_eval.py
 - `GET /api/v1/admin/needs/recent`：获取最新的学生需求沉淀列表。
 - `GET /api/v1/admin/needs/tags`：获取全量需求标签的统计分布。
 - `GET /api/v1/admin/conversations/recent`：获取最新的对话日志列表。
-- `GET /api/v1/admin/crawled/pending`：获取待审核的采集内容
+- `GET /api/v1/admin/crawled/pending`：获取待审核的采集内容及其 SLA 截止时间。
+- `GET /api/v1/admin/knowledge/review-sla`：获取待审、超时与各审核状态的汇总。
+
+所有 `/api/v1/admin/*` 接口均需携带 `X-Admin-Token`；未配置服务端 `ADMIN_TOKEN` 时将拒绝请求。
 
 *(以上接口可访问 http://127.0.0.1:8000/docs 进行在线调用和调试)*
 

@@ -4,6 +4,8 @@ from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from app.api import academic_history, catalog, chat, admin, integrations, planning, student, system
 from app.core.config import settings
+from app.core.request_context import RequestContextMiddleware
+from app.core.errors import install_exception_handlers
 from app.database.mysql import engine, Base
 import app.models.course
 import app.models.log
@@ -21,6 +23,9 @@ app = FastAPI(
     description="基于 LangGraph 和 Qwen3.7-max 的选课系统智能问答服务",
     version="1.0.0"
 )
+
+app.add_middleware(RequestContextMiddleware)
+install_exception_handlers(app)
 
 # 注册路由
 app.include_router(chat.router, prefix="/api/v1", tags=["Chat"])

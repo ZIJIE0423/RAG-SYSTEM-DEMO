@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends, File, Header, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.security import UserPrincipal, require_scope, require_user_principal
 from app.database.mysql import get_db
 from app.models.planning import AcademicHistoryImport, AcademicHistoryRecord
 from app.schemas.planning import (
@@ -56,15 +57,15 @@ def _import_response(
 
 @router.get("/records")
 def list_history_records(
-    tenant_id: str = Header(alias="X-Tenant-Id"),
-    user_id: str = Header(alias="X-User-Id"),
+    principal: UserPrincipal = Depends(require_user_principal),
     db: Session = Depends(get_db),
 ):
+    require_scope(principal, "student:read")
     records = (
         db.query(AcademicHistoryRecord)
         .filter(
-            AcademicHistoryRecord.tenant_id == tenant_id,
-            AcademicHistoryRecord.user_id == user_id,
+            AcademicHistoryRecord.tenant_id == principal.tenant_id,
+            AcademicHistoryRecord.user_id == principal.user_id,
         )
         .order_by(
             AcademicHistoryRecord.updated_at.desc(),
@@ -73,8 +74,8 @@ def list_history_records(
         .all()
     )
     return {
-        "tenant_id": tenant_id,
-        "user_id": user_id,
+        "tenant_id": principal.tenant_id,
+        "user_id": principal.user_id,
         "record_count": len(records),
         "records": [_record_view(record).model_dump() for record in records],
     }
@@ -83,10 +84,10 @@ def list_history_records(
 @router.post("/imports", response_model=HistoryImportResponse)
 async def upload_history_timetable(
     file: UploadFile = File(...),
-    tenant_id: str = Header(alias="X-Tenant-Id"),
-    user_id: str = Header(alias="X-User-Id"),
+    principal: UserPrincipal = Depends(require_user_principal),
     db: Session = Depends(get_db),
 ):
+    require_scope(principal, "student:write")
     content = await file.read()
     max_bytes = settings.MAX_HISTORY_UPLOAD_MB * 1024 * 1024
     if not content:
@@ -99,8 +100,8 @@ async def upload_history_timetable(
     try:
         import_record, warnings, _ = create_history_import(
             db,
-            tenant_id=tenant_id,
-            user_id=user_id,
+            tenant_id=principal.tenant_id,
+            user_id=principal.user_id,
             file_name=file.filename or "history-upload",
             content=content,
         )
@@ -113,8 +114,12 @@ async def upload_history_timetable(
 @router.post("/imports/manual", response_model=HistoryImportResponse)
 def create_manual_import(
     payload: ManualHistoryImportRequest,
+    principal: UserPrincipal = Depends(require_user_principal),
     db: Session = Depends(get_db),
 ):
+    require_scope(principal, "student:write")
+    if payload.tenant_id != principal.tenant_id or payload.user_id != principal.user_id:
+        raise HTTPException(status_code=403, detail="Cannot import history for another user")
     import_record = create_manual_history_import(
         db,
         tenant_id=payload.tenant_id,
@@ -129,9 +134,16 @@ def create_manual_import(
 
 
 @router.get("/imports/{import_id}", response_model=HistoryImportResponse)
-def get_history_import(import_id: str, db: Session = Depends(get_db)):
+def get_history_import(
+    import_id: str,
+    principal: UserPrincipal = Depends(require_user_principal),
+    db: Session = Depends(get_db),
+):
+    require_scope(principal, "student:read")
     import_record = db.query(AcademicHistoryImport).filter(
-        AcademicHistoryImport.id == import_id
+        AcademicHistoryImport.id == import_id,
+        AcademicHistoryImport.tenant_id == principal.tenant_id,
+        AcademicHistoryImport.user_id == principal.user_id,
     ).first()
     if not import_record:
         raise HTTPException(status_code=404, detail="History import not found")
@@ -142,16 +154,16 @@ def get_history_import(import_id: str, db: Session = Depends(get_db)):
 def confirm_import(
     import_id: str,
     payload: HistoryImportConfirmRequest,
-    tenant_id: str = Header(alias="X-Tenant-Id"),
-    user_id: str = Header(alias="X-User-Id"),
+    principal: UserPrincipal = Depends(require_user_principal),
     db: Session = Depends(get_db),
 ):
+    require_scope(principal, "student:write")
     import_record = (
         db.query(AcademicHistoryImport)
         .filter(
             AcademicHistoryImport.id == import_id,
-            AcademicHistoryImport.tenant_id == tenant_id,
-            AcademicHistoryImport.user_id == user_id,
+            AcademicHistoryImport.tenant_id == principal.tenant_id,
+            AcademicHistoryImport.user_id == principal.user_id,
         )
         .first()
     )

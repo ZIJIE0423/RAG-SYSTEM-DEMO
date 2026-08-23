@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.mysql import get_db
+from app.core.security import UserPrincipal, enforce_user_identity, optional_user_principal
 from app.models.course import Course
 from app.models.planning import (
     AcademicHistoryRecord,
@@ -29,8 +30,12 @@ def get_course_offering_detail(
     offering_id: int,
     tenant_id: str,
     user_id: str | None = None,
+    principal: UserPrincipal | None = Depends(optional_user_principal),
     db: Session = Depends(get_db),
 ):
+    if principal is not None:
+        tenant_id, _ = enforce_user_identity(principal, tenant_id=tenant_id)
+        user_id = principal.user_id
     result = (
         db.query(CourseOffering, CourseOfferingSnapshot)
         .join(CourseOfferingSnapshot, CourseOffering.snapshot_id == CourseOfferingSnapshot.id)

@@ -30,3 +30,18 @@ class StudentNeedSummary(Base):
     extracted_summary = Column(Text, nullable=True)
     is_anonymized = Column(Boolean, default=True)
     created_at = Column(DateTime, default=func.now())
+
+
+class AuditEvent(Base):
+    __tablename__ = "audit_events"
+
+    id = Column(Integer, primary_key=True, index=True)
+    trace_id = Column(String(128), index=True, nullable=True)
+    tenant_id = Column(String(100), index=True, nullable=True)
+    actor_id = Column(String(128), index=True, nullable=False)
+    action = Column(String(100), index=True, nullable=False)
+    resource_type = Column(String(100), nullable=False)
+    resource_id = Column(String(255), nullable=True)
+    result = Column(String(32), nullable=False, default="success")
+    metadata_json = Column(Text, nullable=False, default="{}")
+    created_at = Column(DateTime, default=func.now(), nullable=False)

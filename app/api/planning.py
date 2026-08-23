@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.mysql import get_db
+from app.core.security import UserPrincipal, enforce_user_identity, optional_user_principal
 from app.models.planning import (
     CourseOfferingSnapshot,
     PlanningSession,
@@ -29,8 +30,13 @@ router = APIRouter()
 def get_planning_context(
     tenant_id: str,
     user_id: str,
+    principal: UserPrincipal | None = Depends(optional_user_principal),
     db: Session = Depends(get_db),
 ):
+    tenant_id, resolved_user_id = enforce_user_identity(
+        principal, tenant_id=tenant_id, user_id=user_id
+    )
+    user_id = resolved_user_id or user_id
     """Return the active data versions required to start a planning session.
 
     The H5 must not persist database primary keys as configuration.  It asks
@@ -122,7 +128,16 @@ def get_planning_context(
 
 
 @router.post("/sessions", response_model=PlanningSessionView)
-def create_session(payload: PlanningSessionCreate, db: Session = Depends(get_db)):
+def create_session(
+    payload: PlanningSessionCreate,
+    principal: UserPrincipal | None = Depends(optional_user_principal),
+    db: Session = Depends(get_db),
+):
+    enforce_user_identity(
+        principal,
+        tenant_id=payload.tenant_id,
+        user_id=payload.user_id,
+    )
     try:
         session, requirements = create_planning_session(db, payload)
     except PlanningValidationError as exc:
@@ -142,11 +157,17 @@ def create_session(payload: PlanningSessionCreate, db: Session = Depends(get_db)
 def confirm_requirements(
     session_id: str,
     payload: PlanningConfirmRequest,
+    principal: UserPrincipal | None = Depends(optional_user_principal),
     db: Session = Depends(get_db),
 ):
     session = db.query(PlanningSession).filter(PlanningSession.id == session_id).first()
     if not session:
         raise HTTPException(status_code=404, detail="Planning session not found")
+    enforce_user_identity(
+        principal,
+        tenant_id=session.tenant_id,
+        user_id=session.user_id,
+    )
     try:
         return recommend_courses(db, session, payload)
     except PlanningValidationError as exc:
@@ -157,8 +178,14 @@ def confirm_requirements(
 @router.post("/history-corrections/confirm")
 def confirm_history_correction(
     payload: HistoryStatusConfirmRequest,
+    principal: UserPrincipal | None = Depends(optional_user_principal),
     db: Session = Depends(get_db),
 ):
+    enforce_user_identity(
+        principal,
+        tenant_id=payload.tenant_id,
+        user_id=payload.user_id,
+    )
     try:
         record = update_history_record_status(
             db,

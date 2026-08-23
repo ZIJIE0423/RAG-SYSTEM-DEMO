@@ -4,6 +4,7 @@ from app.database.mysql import SessionLocal
 from app.models.crawled import CrawledDocument
 from app.rag.text_splitter import split_documents
 from app.rag.vector_store import add_documents_to_store
+from app.platform.cache import rag_cache
 
 
 def index_single_document(doc_id: int) -> bool:
@@ -28,6 +29,7 @@ def index_single_document(doc_id: int) -> bool:
 
         if chunks:
             add_documents_to_store(chunks)
+            rag_cache.clear()
 
         doc.status = "indexed"
         db.commit()

@@ -9,6 +9,7 @@ __pycache__/
 
 # Virtual Environment
 .venv/
+.venv*/
 venv/
 env/
 .uv-cache/
@@ -37,7 +38,6 @@ build/
 chroma_data/
 *.sqlite
 *.db
-部分真实数据/
 
 # Logs
 *.log

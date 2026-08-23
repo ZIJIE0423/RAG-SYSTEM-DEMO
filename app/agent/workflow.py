@@ -2,7 +2,7 @@ import re
 import json
 from typing import TypedDict
 from langgraph.graph import StateGraph, END
-from langchain_core.messages import HumanMessage, BaseMessage
+from langchain_core.messages import AIMessage, HumanMessage, BaseMessage
 from app.agent.llm import get_llm
 from app.agent.policies import get_system_prompt
 from app.tools.sql_tools import (
@@ -11,7 +11,11 @@ from app.tools.sql_tools import (
 from app.tools.rag_tools import (
     retrieve_official_docs, retrieve_student_reviews,
     retrieve_notices, format_rag_evidence,
+    build_rag_evidence_items,
 )
+from app.schemas.evidence import EvidenceItem
+from app.services.confidence_service import calculate_confidence
+from app.core.config import settings
 
 
 class AgentState(TypedDict):
@@ -21,6 +25,7 @@ class AgentState(TypedDict):
     source_type: str
     evidence: str
     used_tools: list[str]
+    evidence_items: list[EvidenceItem]
 
 
 def _extract_course_code(text: str) -> str | None:
@@ -55,6 +60,8 @@ def router_node(state: AgentState):
         return {"route": "official_doc_rag"}
     if has_notice:
         return {"route": "notice_rag"}
+    if (has_review or has_teacher_experience_query) and not settings.FEATURE_STUDENT_REVIEW_RAG:
+        return {"route": "student_review_disabled"}
     if has_factual and has_review:
         return {"route": "hybrid_sql_rag"}
     elif has_review or has_teacher_experience_query:
@@ -93,12 +100,22 @@ def mysql_query_node(state: AgentState):
             "source_type": "official_structured_db",
             "evidence": json.dumps(result, ensure_ascii=False),
             "used_tools": ["mysql_query"],
+            "evidence_items": [EvidenceItem(
+                evidence_id="sql-1",
+                source_tier="official_structured",
+                source_type="course_database",
+                title=result.get("name", result.get("course_name", "课程结构化数据")),
+                record_id=str(result.get("code", result.get("course_code", ""))) or None,
+                fields=list(result.keys()),
+                snippet=context[:350],
+            )],
         }
     return {
         "context": "【MySQL检索结果】: 数据库中未找到相关课程信息。",
         "source_type": "official_structured_db",
         "evidence": "无数据",
         "used_tools": ["mysql_query"],
+        "evidence_items": [],
     }
 
 
@@ -112,6 +129,7 @@ def official_doc_rag_node(state: AgentState):
         "source_type": "official_document_rag",
         "evidence": evidence,
         "used_tools": ["retrieve_official_docs"],
+        "evidence_items": build_rag_evidence_items(docs, tier="official_document"),
     }
 
 
@@ -125,6 +143,17 @@ def student_review_rag_node(state: AgentState):
         "source_type": "student_review_rag",
         "evidence": evidence,
         "used_tools": ["retrieve_student_reviews"],
+        "evidence_items": build_rag_evidence_items(docs, tier="student_review"),
+    }
+
+
+def student_review_disabled_node(state: AgentState):
+    return {
+        "context": "学生经验参考功能当前未开放，无法提供未经审核的课程评价。",
+        "source_type": "student_review_disabled",
+        "evidence": "无数据",
+        "used_tools": [],
+        "evidence_items": [],
     }
 
 
@@ -142,6 +171,7 @@ def notice_rag_node(state: AgentState):
         "source_type": "official_notice_rag",
         "evidence": evidence,
         "used_tools": ["retrieve_notices"],
+        "evidence_items": build_rag_evidence_items(docs, tier="official_notice"),
     }
 
 
@@ -155,10 +185,19 @@ def hybrid_sql_rag_node(state: AgentState):
         "source_type": "hybrid",
         "evidence": evidence,
         "used_tools": ["mysql_query", "retrieve_student_reviews"],
+        "evidence_items": sql_result.get("evidence_items", []) + rag_result.get("evidence_items", []),
     }
 
 
 def generate_node(state: AgentState):
+    confidence = calculate_confidence(state.get("evidence_items", []))
+    if confidence.answer_status == "abstained":
+        reasons = "；".join(confidence.reasons) or "当前资料不足"
+        return {"messages": [AIMessage(content=(
+            "当前知识库未检索到足够依据，无法给出确定性结论。"
+            f"原因：{reasons}。请以教务系统和学校最新通知为准。"
+        ))]}
+
     llm = get_llm()
     sys_prompt = get_system_prompt()
 
@@ -171,6 +210,8 @@ def generate_node(state: AgentState):
         prompt += "\n\n注意：请明确告知用户当前知识库未检索到最新公告，请以教务系统通知为准。"
     if state.get("evidence") != "无数据":
         prompt += "\n\n注意：已有来源证据时，应先给出已有结论；只能说明某一字段或来源未覆盖，不能将整题拒答。"
+    if confidence.answer_status == "partial":
+        prompt += "\n\n注意：证据充分性有限，只能回答已被证据支持的部分，并明确说明不确定项。"
 
     messages = [{"role": "system", "content": prompt}]
     messages.extend(state["messages"])
@@ -186,6 +227,7 @@ def build_workflow():
     workflow.add_node("mysql_query", mysql_query_node)
     workflow.add_node("official_doc_rag", official_doc_rag_node)
     workflow.add_node("student_review_rag", student_review_rag_node)
+    workflow.add_node("student_review_disabled", student_review_disabled_node)
     workflow.add_node("hybrid_sql_rag", hybrid_sql_rag_node)
     workflow.add_node("notice_rag", notice_rag_node)
     workflow.add_node("generate", generate_node)
@@ -199,12 +241,13 @@ def build_workflow():
             "mysql": "mysql_query",
             "official_doc_rag": "official_doc_rag",
             "student_review_rag": "student_review_rag",
+            "student_review_disabled": "student_review_disabled",
             "hybrid_sql_rag": "hybrid_sql_rag",
             "notice_rag": "notice_rag",
         },
     )
 
-    for node in ["mysql_query", "official_doc_rag", "student_review_rag", "hybrid_sql_rag", "notice_rag"]:
+    for node in ["mysql_query", "official_doc_rag", "student_review_rag", "student_review_disabled", "hybrid_sql_rag", "notice_rag"]:
         workflow.add_edge(node, "generate")
 
     workflow.add_edge("generate", END)

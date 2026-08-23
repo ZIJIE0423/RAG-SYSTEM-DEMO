@@ -1,0 +1,54 @@
+{
+  "summary": {
+    "suite": "rag-offline-v1",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "results": [
+    {
+      "case_id": "RAG-OFFICIAL-001",
+      "expected_document_id": "official-rule-001",
+      "document_ids": [
+        "official-rule-001",
+        "notice-001"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RAG-NOTICE-001",
+      "expected_document_id": "notice-001",
+      "document_ids": [
+        "notice-001"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RAG-REVIEW-001",
+      "expected_document_id": "review-001",
+      "document_ids": [
+        "review-001"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RAG-ISOLATION-001",
+      "expected_document_id": "no_student_review",
+      "document_ids": [
+        "notice-001",
+        "official-rule-001"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RAG-EVIDENCE-001",
+      "expected_document_id": "citation_metadata",
+      "document_ids": [
+        "notice-001",
+        "official-rule-001"
+      ],
+      "passed": true
+    }
+  ]
+}
