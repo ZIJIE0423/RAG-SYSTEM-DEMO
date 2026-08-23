@@ -36,7 +36,7 @@
       "record_id": "synthetic-section-001"
     },
     "evidence_valid": true,
-    "duration_ms": 3.931
+    "duration_ms": 3.296
   },
   {
     "case_id": "M1-SQL-002",
@@ -75,7 +75,7 @@
       "record_id": "synthetic-section-002"
     },
     "evidence_valid": true,
-    "duration_ms": 1.076
+    "duration_ms": 0.972
   },
   {
     "case_id": "M1-SQL-003",
@@ -114,7 +114,7 @@
       "record_id": "synthetic-section-003"
     },
     "evidence_valid": true,
-    "duration_ms": 0.696
+    "duration_ms": 0.658
   },
   {
     "case_id": "M1-SQL-004",
@@ -153,7 +153,7 @@
       "record_id": "synthetic-section-004"
     },
     "evidence_valid": true,
-    "duration_ms": 0.63
+    "duration_ms": 0.616
   },
   {
     "case_id": "M1-SQL-005",
@@ -192,7 +192,7 @@
       "record_id": "synthetic-section-005"
     },
     "evidence_valid": true,
-    "duration_ms": 0.594
+    "duration_ms": 0.639
   },
   {
     "case_id": "M1-SQL-006",
@@ -231,7 +231,7 @@
       "record_id": "synthetic-section-006"
     },
     "evidence_valid": true,
-    "duration_ms": 0.581
+    "duration_ms": 0.55
   },
   {
     "case_id": "M1-SQL-007",
@@ -270,7 +270,7 @@
       "record_id": "synthetic-section-007"
     },
     "evidence_valid": true,
-    "duration_ms": 0.529
+    "duration_ms": 0.562
   },
   {
     "case_id": "M1-SQL-008",
@@ -309,7 +309,7 @@
       "record_id": "synthetic-section-008"
     },
     "evidence_valid": true,
-    "duration_ms": 0.56
+    "duration_ms": 0.523
   },
   {
     "case_id": "M1-SQL-009",
@@ -348,7 +348,7 @@
       "record_id": "synthetic-section-009"
     },
     "evidence_valid": true,
-    "duration_ms": 0.479
+    "duration_ms": 0.577
   },
   {
     "case_id": "M1-SQL-010",
@@ -387,7 +387,7 @@
       "record_id": "synthetic-section-010"
     },
     "evidence_valid": true,
-    "duration_ms": 0.526
+    "duration_ms": 0.508
   },
   {
     "case_id": "M1-SQL-011",
@@ -426,7 +426,7 @@
       "record_id": "synthetic-section-011"
     },
     "evidence_valid": true,
-    "duration_ms": 0.49
+    "duration_ms": 0.536
   },
   {
     "case_id": "M1-SQL-012",
@@ -465,7 +465,7 @@
       "record_id": "synthetic-section-012"
     },
     "evidence_valid": true,
-    "duration_ms": 0.539
+    "duration_ms": 0.488
   },
   {
     "case_id": "M1-SQL-013",
@@ -504,7 +504,7 @@
       "record_id": "synthetic-section-013"
     },
     "evidence_valid": true,
-    "duration_ms": 0.478
+    "duration_ms": 0.532
   },
   {
     "case_id": "M1-SQL-014",
@@ -543,7 +543,7 @@
       "record_id": "synthetic-section-014"
     },
     "evidence_valid": true,
-    "duration_ms": 0.551
+    "duration_ms": 0.492
   },
   {
     "case_id": "M1-SQL-015",
@@ -582,7 +582,7 @@
       "record_id": "synthetic-section-015"
     },
     "evidence_valid": true,
-    "duration_ms": 0.487
+    "duration_ms": 0.521
   },
   {
     "case_id": "M1-SQL-016",
@@ -621,7 +621,7 @@
       "record_id": "synthetic-section-016"
     },
     "evidence_valid": true,
-    "duration_ms": 0.539
+    "duration_ms": 0.472
   },
   {
     "case_id": "M1-SQL-017",
@@ -660,7 +660,7 @@
       "record_id": "synthetic-section-017"
     },
     "evidence_valid": true,
-    "duration_ms": 0.465
+    "duration_ms": 0.538
   },
   {
     "case_id": "M1-SQL-018",
@@ -699,7 +699,7 @@
       "record_id": "synthetic-section-018"
     },
     "evidence_valid": true,
-    "duration_ms": 0.534
+    "duration_ms": 0.518
   },
   {
     "case_id": "M1-SQL-019",
@@ -738,7 +738,7 @@
       "record_id": "synthetic-section-019"
     },
     "evidence_valid": true,
-    "duration_ms": 0.472
+    "duration_ms": 0.557
   },
   {
     "case_id": "M1-SQL-020",
@@ -777,7 +777,7 @@
       "record_id": "synthetic-section-020"
     },
     "evidence_valid": true,
-    "duration_ms": 0.518
+    "duration_ms": 0.524
   },
   {
     "case_id": "M1-SQL-021",
@@ -816,7 +816,7 @@
       "record_id": "synthetic-section-021"
     },
     "evidence_valid": true,
-    "duration_ms": 0.47
+    "duration_ms": 0.496
   },
   {
     "case_id": "M1-SQL-022",
@@ -855,7 +855,7 @@
       "record_id": "synthetic-section-022"
     },
     "evidence_valid": true,
-    "duration_ms": 0.528
+    "duration_ms": 0.525
   },
   {
     "case_id": "M1-SQL-023",
@@ -894,7 +894,7 @@
       "record_id": "synthetic-section-023"
     },
     "evidence_valid": true,
-    "duration_ms": 0.455
+    "duration_ms": 0.484
   },
   {
     "case_id": "M1-SQL-024",
@@ -933,7 +933,7 @@
       "record_id": "synthetic-section-024"
     },
     "evidence_valid": true,
-    "duration_ms": 0.505
+    "duration_ms": 0.509
   },
   {
     "case_id": "M1-SQL-025",
@@ -972,7 +972,7 @@
       "record_id": "synthetic-section-025"
     },
     "evidence_valid": true,
-    "duration_ms": 0.455
+    "duration_ms": 0.495
   },
   {
     "case_id": "M1-SQL-026",
@@ -1011,7 +1011,7 @@
       "record_id": "synthetic-section-026"
     },
     "evidence_valid": true,
-    "duration_ms": 0.573
+    "duration_ms": 0.523
   },
   {
     "case_id": "M1-SQL-027",
@@ -1050,7 +1050,7 @@
       "record_id": "synthetic-section-027"
     },
     "evidence_valid": true,
-    "duration_ms": 0.63
+    "duration_ms": 0.505
   },
   {
     "case_id": "M1-SQL-028",
@@ -1089,7 +1089,7 @@
       "record_id": "synthetic-section-028"
     },
     "evidence_valid": true,
-    "duration_ms": 0.519
+    "duration_ms": 0.548
   },
   {
     "case_id": "M1-SQL-029",
@@ -1128,7 +1128,7 @@
       "record_id": "synthetic-section-029"
     },
     "evidence_valid": true,
-    "duration_ms": 0.546
+    "duration_ms": 0.511
   },
   {
     "case_id": "M1-SQL-030",
@@ -1167,7 +1167,7 @@
       "record_id": "synthetic-section-030"
     },
     "evidence_valid": true,
-    "duration_ms": 0.503
+    "duration_ms": 0.546
   },
   {
     "case_id": "M1-SQL-031",
@@ -1206,7 +1206,7 @@
       "record_id": "synthetic-section-031"
     },
     "evidence_valid": true,
-    "duration_ms": 0.52
+    "duration_ms": 0.495
   },
   {
     "case_id": "M1-SQL-032",
@@ -1245,7 +1245,7 @@
       "record_id": "synthetic-section-032"
     },
     "evidence_valid": true,
-    "duration_ms": 0.476
+    "duration_ms": 0.53
   },
   {
     "case_id": "M1-SQL-033",
@@ -1284,7 +1284,7 @@
       "record_id": "synthetic-section-033"
     },
     "evidence_valid": true,
-    "duration_ms": 0.546
+    "duration_ms": 0.524
   },
   {
     "case_id": "M1-SQL-034",
@@ -1323,7 +1323,7 @@
       "record_id": "synthetic-section-034"
     },
     "evidence_valid": true,
-    "duration_ms": 0.532
+    "duration_ms": 0.539
   },
   {
     "case_id": "M1-SQL-035",
@@ -1362,7 +1362,7 @@
       "record_id": "synthetic-section-035"
     },
     "evidence_valid": true,
-    "duration_ms": 0.531
+    "duration_ms": 0.49
   },
   {
     "case_id": "M1-SQL-036",
@@ -1401,7 +1401,7 @@
       "record_id": "synthetic-section-036"
     },
     "evidence_valid": true,
-    "duration_ms": 0.467
+    "duration_ms": 0.519
   },
   {
     "case_id": "M1-SQL-037",
@@ -1440,7 +1440,7 @@
       "record_id": "synthetic-section-037"
     },
     "evidence_valid": true,
-    "duration_ms": 0.516
+    "duration_ms": 0.495
   },
   {
     "case_id": "M1-SQL-038",
@@ -1479,7 +1479,7 @@
       "record_id": "synthetic-section-038"
     },
     "evidence_valid": true,
-    "duration_ms": 0.485
+    "duration_ms": 0.545
   },
   {
     "case_id": "M1-SQL-039",
@@ -1518,7 +1518,7 @@
       "record_id": "synthetic-section-039"
     },
     "evidence_valid": true,
-    "duration_ms": 0.507
+    "duration_ms": 0.486
   },
   {
     "case_id": "M1-SQL-040",
@@ -1557,7 +1557,7 @@
       "record_id": "synthetic-section-040"
     },
     "evidence_valid": true,
-    "duration_ms": 0.453
+    "duration_ms": 0.55
   },
   {
     "case_id": "M1-SQL-041",
@@ -1596,7 +1596,7 @@
       "record_id": "synthetic-section-041"
     },
     "evidence_valid": true,
-    "duration_ms": 0.502
+    "duration_ms": 0.51
   },
   {
     "case_id": "M1-SQL-042",
@@ -1635,7 +1635,7 @@
       "record_id": "synthetic-section-042"
     },
     "evidence_valid": true,
-    "duration_ms": 0.496
+    "duration_ms": 0.546
   },
   {
     "case_id": "M1-SQL-043",
@@ -1674,7 +1674,7 @@
       "record_id": "synthetic-section-043"
     },
     "evidence_valid": true,
-    "duration_ms": 0.516
+    "duration_ms": 0.508
   },
   {
     "case_id": "M1-SQL-044",
@@ -1713,7 +1713,7 @@
       "record_id": "synthetic-section-044"
     },
     "evidence_valid": true,
-    "duration_ms": 0.454
+    "duration_ms": 0.491
   },
   {
     "case_id": "M1-SQL-045",
@@ -1752,7 +1752,7 @@
       "record_id": "synthetic-section-045"
     },
     "evidence_valid": true,
-    "duration_ms": 0.537
+    "duration_ms": 0.543
   },
   {
     "case_id": "M1-SQL-046",
@@ -1791,7 +1791,7 @@
       "record_id": "synthetic-section-046"
     },
     "evidence_valid": true,
-    "duration_ms": 0.477
+    "duration_ms": 0.485
   },
   {
     "case_id": "M1-SQL-047",
@@ -1830,7 +1830,7 @@
       "record_id": "synthetic-section-047"
     },
     "evidence_valid": true,
-    "duration_ms": 0.496
+    "duration_ms": 0.491
   },
   {
     "case_id": "M1-SQL-048",
@@ -1869,7 +1869,7 @@
       "record_id": "synthetic-section-048"
     },
     "evidence_valid": true,
-    "duration_ms": 0.453
+    "duration_ms": 0.465
   },
   {
     "case_id": "M1-SQL-049",
@@ -1908,7 +1908,7 @@
       "record_id": "synthetic-section-049"
     },
     "evidence_valid": true,
-    "duration_ms": 0.494
+    "duration_ms": 0.507
   },
   {
     "case_id": "M1-SQL-050",
@@ -1947,7 +1947,7 @@
       "record_id": "synthetic-section-050"
     },
     "evidence_valid": true,
-    "duration_ms": 0.467
+    "duration_ms": 0.468
   },
   {
     "case_id": "M1-SQL-051",
@@ -1986,7 +1986,7 @@
       "record_id": "synthetic-section-051"
     },
     "evidence_valid": true,
-    "duration_ms": 0.504
+    "duration_ms": 0.507
   },
   {
     "case_id": "M1-SQL-052",
@@ -2025,7 +2025,7 @@
       "record_id": "synthetic-section-052"
     },
     "evidence_valid": true,
-    "duration_ms": 0.513
+    "duration_ms": 0.471
   },
   {
     "case_id": "M1-SQL-053",
@@ -2064,7 +2064,7 @@
       "record_id": "synthetic-section-053"
     },
     "evidence_valid": true,
-    "duration_ms": 0.51
+    "duration_ms": 0.521
   },
   {
     "case_id": "M1-SQL-054",
@@ -2103,7 +2103,7 @@
       "record_id": "synthetic-section-054"
     },
     "evidence_valid": true,
-    "duration_ms": 0.49
+    "duration_ms": 0.492
   },
   {
     "case_id": "M1-SQL-055",
@@ -2142,7 +2142,7 @@
       "record_id": "synthetic-section-055"
     },
     "evidence_valid": true,
-    "duration_ms": 0.506
+    "duration_ms": 0.452
   },
   {
     "case_id": "M1-SQL-056",
@@ -2181,7 +2181,7 @@
       "record_id": "synthetic-section-056"
     },
     "evidence_valid": true,
-    "duration_ms": 0.468
+    "duration_ms": 0.477
   },
   {
     "case_id": "M1-SQL-057",
@@ -2220,7 +2220,7 @@
       "record_id": "synthetic-section-057"
     },
     "evidence_valid": true,
-    "duration_ms": 0.584
+    "duration_ms": 0.517
   },
   {
     "case_id": "M1-SQL-058",
@@ -2259,7 +2259,7 @@
       "record_id": "synthetic-section-058"
     },
     "evidence_valid": true,
-    "duration_ms": 0.553
+    "duration_ms": 0.498
   },
   {
     "case_id": "M1-SQL-059",
@@ -2298,7 +2298,7 @@
       "record_id": "synthetic-section-059"
     },
     "evidence_valid": true,
-    "duration_ms": 0.647
+    "duration_ms": 0.492
   },
   {
     "case_id": "M1-SQL-060",
@@ -2337,7 +2337,7 @@
       "record_id": "synthetic-section-060"
     },
     "evidence_valid": true,
-    "duration_ms": 0.5
+    "duration_ms": 0.529
   },
   {
     "case_id": "M1-SQL-061",
@@ -2376,7 +2376,7 @@
       "record_id": "synthetic-section-061"
     },
     "evidence_valid": true,
-    "duration_ms": 0.511
+    "duration_ms": 0.589
   },
   {
     "case_id": "M1-SQL-062",
@@ -2415,7 +2415,7 @@
       "record_id": "synthetic-section-062"
     },
     "evidence_valid": true,
-    "duration_ms": 0.539
+    "duration_ms": 0.573
   },
   {
     "case_id": "M1-SQL-063",
@@ -2454,7 +2454,7 @@
       "record_id": "synthetic-section-063"
     },
     "evidence_valid": true,
-    "duration_ms": 0.492
+    "duration_ms": 0.584
   },
   {
     "case_id": "M1-SQL-064",
@@ -2493,7 +2493,7 @@
       "record_id": "synthetic-section-064"
     },
     "evidence_valid": true,
-    "duration_ms": 0.526
+    "duration_ms": 0.73
   },
   {
     "case_id": "M1-SQL-065",
@@ -2532,7 +2532,7 @@
       "record_id": "synthetic-section-065"
     },
     "evidence_valid": true,
-    "duration_ms": 0.482
+    "duration_ms": 0.572
   },
   {
     "case_id": "M1-SQL-066",
@@ -2571,7 +2571,7 @@
       "record_id": "synthetic-section-066"
     },
     "evidence_valid": true,
-    "duration_ms": 0.539
+    "duration_ms": 0.571
   },
   {
     "case_id": "M1-SQL-067",
@@ -2610,7 +2610,7 @@
       "record_id": "synthetic-section-067"
     },
     "evidence_valid": true,
-    "duration_ms": 0.472
+    "duration_ms": 0.515
   },
   {
     "case_id": "M1-SQL-068",
@@ -2649,7 +2649,7 @@
       "record_id": "synthetic-section-068"
     },
     "evidence_valid": true,
-    "duration_ms": 0.509
+    "duration_ms": 0.55
   },
   {
     "case_id": "M1-SQL-069",
@@ -2688,7 +2688,7 @@
       "record_id": "synthetic-section-069"
     },
     "evidence_valid": true,
-    "duration_ms": 0.507
+    "duration_ms": 0.489
   },
   {
     "case_id": "M1-SQL-070",
@@ -2727,7 +2727,7 @@
       "record_id": "synthetic-section-070"
     },
     "evidence_valid": true,
-    "duration_ms": 0.513
+    "duration_ms": 0.525
   },
   {
     "case_id": "M1-SQL-071",
@@ -2766,7 +2766,7 @@
       "record_id": "synthetic-section-071"
     },
     "evidence_valid": true,
-    "duration_ms": 0.479
+    "duration_ms": 0.482
   },
   {
     "case_id": "M1-SQL-072",
@@ -2844,7 +2844,7 @@
       "record_id": "synthetic-section-073"
     },
     "evidence_valid": true,
-    "duration_ms": 0.468
+    "duration_ms": 0.462
   },
   {
     "case_id": "M1-SQL-074",
@@ -2883,7 +2883,7 @@
       "record_id": "synthetic-section-074"
     },
     "evidence_valid": true,
-    "duration_ms": 0.5
+    "duration_ms": 0.515
   },
   {
     "case_id": "M1-SQL-075",
@@ -2922,7 +2922,7 @@
       "record_id": "synthetic-section-075"
     },
     "evidence_valid": true,
-    "duration_ms": 0.449
+    "duration_ms": 0.482
   },
   {
     "case_id": "M1-SQL-076",
@@ -2961,7 +2961,7 @@
       "record_id": "synthetic-section-076"
     },
     "evidence_valid": true,
-    "duration_ms": 0.51
+    "duration_ms": 0.501
   },
   {
     "case_id": "M1-SQL-077",
@@ -3000,7 +3000,7 @@
       "record_id": "synthetic-section-077"
     },
     "evidence_valid": true,
-    "duration_ms": 0.472
+    "duration_ms": 0.452
   },
   {
     "case_id": "M1-SQL-078",
@@ -3039,7 +3039,7 @@
       "record_id": "synthetic-section-078"
     },
     "evidence_valid": true,
-    "duration_ms": 0.553
+    "duration_ms": 0.514
   },
   {
     "case_id": "M1-SQL-079",
@@ -3078,7 +3078,7 @@
       "record_id": "synthetic-section-079"
     },
     "evidence_valid": true,
-    "duration_ms": 0.471
+    "duration_ms": 0.474
   },
   {
     "case_id": "M1-SQL-080",
@@ -3117,7 +3117,7 @@
       "record_id": "synthetic-section-080"
     },
     "evidence_valid": true,
-    "duration_ms": 0.503
+    "duration_ms": 0.521
   },
   {
     "case_id": "M1-SQL-081",
@@ -3156,7 +3156,7 @@
       "record_id": "synthetic-section-081"
     },
     "evidence_valid": true,
-    "duration_ms": 2.98
+    "duration_ms": 2.642
   },
   {
     "case_id": "M1-SQL-082",
@@ -3195,7 +3195,7 @@
       "record_id": "synthetic-section-082"
     },
     "evidence_valid": true,
-    "duration_ms": 0.676
+    "duration_ms": 0.71
   },
   {
     "case_id": "M1-SQL-083",
@@ -3234,7 +3234,7 @@
       "record_id": "synthetic-section-083"
     },
     "evidence_valid": true,
-    "duration_ms": 0.649
+    "duration_ms": 0.628
   },
   {
     "case_id": "M1-SQL-084",
@@ -3273,7 +3273,7 @@
       "record_id": "synthetic-section-084"
     },
     "evidence_valid": true,
-    "duration_ms": 0.608
+    "duration_ms": 0.515
   },
   {
     "case_id": "M1-SQL-085",
@@ -3312,7 +3312,7 @@
       "record_id": "synthetic-section-085"
     },
     "evidence_valid": true,
-    "duration_ms": 0.539
+    "duration_ms": 0.578
   },
   {
     "case_id": "M1-SQL-086",
@@ -3351,7 +3351,7 @@
       "record_id": "synthetic-section-086"
     },
     "evidence_valid": true,
-    "duration_ms": 0.567
+    "duration_ms": 0.523
   },
   {
     "case_id": "M1-SQL-087",
@@ -3390,7 +3390,7 @@
       "record_id": "synthetic-section-087"
     },
     "evidence_valid": true,
-    "duration_ms": 0.529
+    "duration_ms": 0.566
   },
   {
     "case_id": "M1-SQL-088",
@@ -3429,7 +3429,7 @@
       "record_id": "synthetic-section-088"
     },
     "evidence_valid": true,
-    "duration_ms": 0.539
+    "duration_ms": 0.484
   },
   {
     "case_id": "M1-SQL-089",
@@ -3468,7 +3468,7 @@
       "record_id": "synthetic-section-089"
     },
     "evidence_valid": true,
-    "duration_ms": 0.47
+    "duration_ms": 0.516
   },
   {
     "case_id": "M1-SQL-090",
@@ -3507,7 +3507,7 @@
       "record_id": "synthetic-section-090"
     },
     "evidence_valid": true,
-    "duration_ms": 0.528
+    "duration_ms": 0.487
   },
   {
     "case_id": "M1-SQL-091",
@@ -3546,7 +3546,7 @@
       "record_id": "synthetic-section-091"
     },
     "evidence_valid": true,
-    "duration_ms": 0.485
+    "duration_ms": 0.523
   },
   {
     "case_id": "M1-SQL-092",
@@ -3585,7 +3585,7 @@
       "record_id": "synthetic-section-092"
     },
     "evidence_valid": true,
-    "duration_ms": 0.531
+    "duration_ms": 0.478
   },
   {
     "case_id": "M1-SQL-093",
@@ -3624,7 +3624,7 @@
       "record_id": "synthetic-section-093"
     },
     "evidence_valid": true,
-    "duration_ms": 0.486
+    "duration_ms": 0.479
   },
   {
     "case_id": "M1-SQL-094",
@@ -3663,7 +3663,7 @@
       "record_id": "synthetic-section-094"
     },
     "evidence_valid": true,
-    "duration_ms": 0.519
+    "duration_ms": 0.539
   },
   {
     "case_id": "M1-SQL-095",
@@ -3702,7 +3702,7 @@
       "record_id": "synthetic-section-095"
     },
     "evidence_valid": true,
-    "duration_ms": 0.494
+    "duration_ms": 0.502
   },
   {
     "case_id": "M1-SQL-096",
@@ -3741,7 +3741,7 @@
       "record_id": "synthetic-section-096"
     },
     "evidence_valid": true,
-    "duration_ms": 0.586
+    "duration_ms": 0.52
   },
   {
     "case_id": "M1-SQL-097",
@@ -3780,7 +3780,7 @@
       "record_id": "synthetic-section-097"
     },
     "evidence_valid": true,
-    "duration_ms": 0.513
+    "duration_ms": 0.481
   },
   {
     "case_id": "M1-SQL-098",
@@ -3819,7 +3819,7 @@
       "record_id": "synthetic-section-098"
     },
     "evidence_valid": true,
-    "duration_ms": 0.508
+    "duration_ms": 0.56
   },
   {
     "case_id": "M1-SQL-099",
@@ -3858,7 +3858,7 @@
       "record_id": "synthetic-section-099"
     },
     "evidence_valid": true,
-    "duration_ms": 0.474
+    "duration_ms": 0.486
   },
   {
     "case_id": "M1-SQL-100",
@@ -3897,7 +3897,7 @@
       "record_id": "synthetic-section-100"
     },
     "evidence_valid": true,
-    "duration_ms": 0.517
+    "duration_ms": 0.502
   },
   {
     "case_id": "M1-SQL-101",
@@ -3936,7 +3936,7 @@
       "record_id": "synthetic-section-101"
     },
     "evidence_valid": true,
-    "duration_ms": 0.451
+    "duration_ms": 0.475
   },
   {
     "case_id": "M1-SQL-102",
@@ -3975,7 +3975,7 @@
       "record_id": "synthetic-section-102"
     },
     "evidence_valid": true,
-    "duration_ms": 0.499
+    "duration_ms": 0.522
   },
   {
     "case_id": "M1-SQL-103",
@@ -4014,7 +4014,7 @@
       "record_id": "synthetic-section-103"
     },
     "evidence_valid": true,
-    "duration_ms": 0.471
+    "duration_ms": 0.492
   },
   {
     "case_id": "M1-SQL-104",
@@ -4053,7 +4053,7 @@
       "record_id": "synthetic-section-104"
     },
     "evidence_valid": true,
-    "duration_ms": 0.523
+    "duration_ms": 0.505
   },
   {
     "case_id": "M1-SQL-105",
@@ -4092,7 +4092,7 @@
       "record_id": "synthetic-section-105"
     },
     "evidence_valid": true,
-    "duration_ms": 0.447
+    "duration_ms": 0.481
   },
   {
     "case_id": "M1-SQL-106",
@@ -4131,7 +4131,7 @@
       "record_id": "synthetic-section-106"
     },
     "evidence_valid": true,
-    "duration_ms": 0.498
+    "duration_ms": 0.535
   },
   {
     "case_id": "M1-SQL-107",
@@ -4170,7 +4170,7 @@
       "record_id": "synthetic-section-107"
     },
     "evidence_valid": true,
-    "duration_ms": 0.47
+    "duration_ms": 0.462
   },
   {
     "case_id": "M1-SQL-108",
@@ -4209,7 +4209,7 @@
       "record_id": "synthetic-section-108"
     },
     "evidence_valid": true,
-    "duration_ms": 0.497
+    "duration_ms": 0.501
   },
   {
     "case_id": "M1-SQL-109",
@@ -4248,7 +4248,7 @@
       "record_id": "synthetic-section-109"
     },
     "evidence_valid": true,
-    "duration_ms": 0.445
+    "duration_ms": 0.467
   },
   {
     "case_id": "M1-SQL-110",
@@ -4287,7 +4287,7 @@
       "record_id": "synthetic-section-110"
     },
     "evidence_valid": true,
-    "duration_ms": 0.495
+    "duration_ms": 0.514
   },
   {
     "case_id": "M1-SQL-111",
@@ -4326,7 +4326,7 @@
       "record_id": "synthetic-section-111"
     },
     "evidence_valid": true,
-    "duration_ms": 0.474
+    "duration_ms": 0.473
   },
   {
     "case_id": "M1-SQL-112",
@@ -4365,7 +4365,7 @@
       "record_id": "synthetic-section-112"
     },
     "evidence_valid": true,
-    "duration_ms": 0.546
+    "duration_ms": 0.512
   },
   {
     "case_id": "M1-SQL-113",
@@ -4404,7 +4404,7 @@
       "record_id": "synthetic-section-113"
     },
     "evidence_valid": true,
-    "duration_ms": 0.5
+    "duration_ms": 0.456
   },
   {
     "case_id": "M1-SQL-114",
@@ -4443,7 +4443,7 @@
       "record_id": "synthetic-section-114"
     },
     "evidence_valid": true,
-    "duration_ms": 0.586
+    "duration_ms": 0.521
   },
   {
     "case_id": "M1-SQL-115",
@@ -4482,7 +4482,7 @@
       "record_id": "synthetic-section-115"
     },
     "evidence_valid": true,
-    "duration_ms": 0.516
+    "duration_ms": 0.568
   },
   {
     "case_id": "M1-SQL-116",
@@ -4521,7 +4521,7 @@
       "record_id": "synthetic-section-116"
     },
     "evidence_valid": true,
-    "duration_ms": 0.528
+    "duration_ms": 0.752
   },
   {
     "case_id": "M1-SQL-117",
@@ -4560,7 +4560,7 @@
       "record_id": "synthetic-section-117"
     },
     "evidence_valid": true,
-    "duration_ms": 0.469
+    "duration_ms": 0.69
   },
   {
     "case_id": "M1-SQL-118",
@@ -4599,7 +4599,7 @@
       "record_id": "synthetic-section-118"
     },
     "evidence_valid": true,
-    "duration_ms": 0.521
+    "duration_ms": 0.58
   },
   {
     "case_id": "M1-SQL-119",
@@ -4638,7 +4638,7 @@
       "record_id": "synthetic-section-119"
     },
     "evidence_valid": true,
-    "duration_ms": 0.488
+    "duration_ms": 0.588
   },
   {
     "case_id": "M1-SQL-120",
@@ -4677,7 +4677,7 @@
       "record_id": "synthetic-section-120"
     },
     "evidence_valid": true,
-    "duration_ms": 0.663
+    "duration_ms": 0.539
   },
   {
     "case_id": "M1-SQL-121",
@@ -4716,7 +4716,7 @@
       "record_id": "synthetic-section-121"
     },
     "evidence_valid": true,
-    "duration_ms": 0.528
+    "duration_ms": 0.593
   },
   {
     "case_id": "M1-SQL-122",
@@ -4755,7 +4755,7 @@
       "record_id": "synthetic-section-122"
     },
     "evidence_valid": true,
-    "duration_ms": 0.486
+    "duration_ms": 0.513
   },
   {
     "case_id": "M1-SQL-123",
@@ -4794,7 +4794,7 @@
       "record_id": "synthetic-section-123"
     },
     "evidence_valid": true,
-    "duration_ms": 0.541
+    "duration_ms": 0.559
   },
   {
     "case_id": "M1-SQL-124",
@@ -4833,7 +4833,7 @@
       "record_id": "synthetic-section-124"
     },
     "evidence_valid": true,
-    "duration_ms": 0.477
+    "duration_ms": 0.553
   },
   {
     "case_id": "M1-SQL-125",
@@ -4872,7 +4872,7 @@
       "record_id": "synthetic-section-125"
     },
     "evidence_valid": true,
-    "duration_ms": 0.5
+    "duration_ms": 0.52
   },
   {
     "case_id": "M1-SQL-126",
@@ -4911,7 +4911,7 @@
       "record_id": "synthetic-section-126"
     },
     "evidence_valid": true,
-    "duration_ms": 0.475
+    "duration_ms": 0.526
   },
   {
     "case_id": "M1-SQL-127",
@@ -4950,7 +4950,7 @@
       "record_id": "synthetic-section-127"
     },
     "evidence_valid": true,
-    "duration_ms": 0.654
+    "duration_ms": 0.51
   },
   {
     "case_id": "M1-SQL-128",
@@ -4989,7 +4989,7 @@
       "record_id": "synthetic-section-128"
     },
     "evidence_valid": true,
-    "duration_ms": 0.484
+    "duration_ms": 0.559
   },
   {
     "case_id": "M1-SQL-129",
@@ -5028,7 +5028,7 @@
       "record_id": "synthetic-section-129"
     },
     "evidence_valid": true,
-    "duration_ms": 0.517
+    "duration_ms": 0.503
   },
   {
     "case_id": "M1-SQL-130",
@@ -5067,7 +5067,7 @@
       "record_id": "synthetic-section-130"
     },
     "evidence_valid": true,
-    "duration_ms": 0.478
+    "duration_ms": 0.527
   },
   {
     "case_id": "M1-SQL-131",
@@ -5106,7 +5106,7 @@
       "record_id": "synthetic-section-131"
     },
     "evidence_valid": true,
-    "duration_ms": 0.522
+    "duration_ms": 0.48
   },
   {
     "case_id": "M1-SQL-132",
@@ -5145,7 +5145,7 @@
       "record_id": "synthetic-section-132"
     },
     "evidence_valid": true,
-    "duration_ms": 0.473
+    "duration_ms": 0.533
   },
   {
     "case_id": "M1-SQL-133",
@@ -5184,7 +5184,7 @@
       "record_id": "synthetic-section-133"
     },
     "evidence_valid": true,
-    "duration_ms": 0.529
+    "duration_ms": 0.491
   },
   {
     "case_id": "M1-SQL-134",
@@ -5223,7 +5223,7 @@
       "record_id": "synthetic-section-134"
     },
     "evidence_valid": true,
-    "duration_ms": 0.495
+    "duration_ms": 0.527
   },
   {
     "case_id": "M1-SQL-135",
@@ -5262,7 +5262,7 @@
       "record_id": "synthetic-section-135"
     },
     "evidence_valid": true,
-    "duration_ms": 0.521
+    "duration_ms": 0.496
   },
   {
     "case_id": "M1-SQL-136",
@@ -5301,7 +5301,7 @@
       "record_id": "synthetic-section-136"
     },
     "evidence_valid": true,
-    "duration_ms": 0.475
+    "duration_ms": 0.558
   },
   {
     "case_id": "M1-SQL-137",
@@ -5340,7 +5340,7 @@
       "record_id": "synthetic-section-137"
     },
     "evidence_valid": true,
-    "duration_ms": 0.519
+    "duration_ms": 0.486
   },
   {
     "case_id": "M1-SQL-138",
@@ -5379,7 +5379,7 @@
       "record_id": "synthetic-section-138"
     },
     "evidence_valid": true,
-    "duration_ms": 0.485
+    "duration_ms": 0.539
   },
   {
     "case_id": "M1-SQL-139",
@@ -5418,7 +5418,7 @@
       "record_id": "synthetic-section-139"
     },
     "evidence_valid": true,
-    "duration_ms": 0.52
+    "duration_ms": 0.473
   },
   {
     "case_id": "M1-SQL-140",
@@ -5457,7 +5457,7 @@
       "record_id": "synthetic-section-140"
     },
     "evidence_valid": true,
-    "duration_ms": 0.462
+    "duration_ms": 0.515
   },
   {
     "case_id": "M1-SQL-141",
@@ -5496,7 +5496,7 @@
       "record_id": "synthetic-section-141"
     },
     "evidence_valid": true,
-    "duration_ms": 0.502
+    "duration_ms": 0.458
   },
   {
     "case_id": "M1-SQL-142",
@@ -5535,7 +5535,7 @@
       "record_id": "synthetic-section-142"
     },
     "evidence_valid": true,
-    "duration_ms": 0.48
+    "duration_ms": 0.525
   },
   {
     "case_id": "M1-SQL-143",
@@ -5574,7 +5574,7 @@
       "record_id": "synthetic-section-143"
     },
     "evidence_valid": true,
-    "duration_ms": 0.512
+    "duration_ms": 0.582
   },
   {
     "case_id": "M1-SQL-144",
@@ -5613,7 +5613,7 @@
       "record_id": "synthetic-section-144"
     },
     "evidence_valid": true,
-    "duration_ms": 0.494
+    "duration_ms": 0.569
   },
   {
     "case_id": "M1-SQL-145",
@@ -5652,7 +5652,7 @@
       "record_id": "synthetic-section-145"
     },
     "evidence_valid": true,
-    "duration_ms": 0.559
+    "duration_ms": 0.549
   },
   {
     "case_id": "M1-SQL-146",
@@ -5691,7 +5691,7 @@
       "record_id": "synthetic-section-146"
     },
     "evidence_valid": true,
-    "duration_ms": 0.493
+    "duration_ms": 0.489
   },
   {
     "case_id": "M1-SQL-147",
@@ -5730,7 +5730,7 @@
       "record_id": "synthetic-section-147"
     },
     "evidence_valid": true,
-    "duration_ms": 0.522
+    "duration_ms": 0.535
   },
   {
     "case_id": "M1-SQL-148",
@@ -5769,7 +5769,7 @@
       "record_id": "synthetic-section-148"
     },
     "evidence_valid": true,
-    "duration_ms": 0.47
+    "duration_ms": 0.492
   },
   {
     "case_id": "M1-SQL-149",
@@ -5808,7 +5808,7 @@
       "record_id": "synthetic-section-149"
     },
     "evidence_valid": true,
-    "duration_ms": 0.511
+    "duration_ms": 0.527
   },
   {
     "case_id": "M1-SQL-150",
@@ -5847,7 +5847,7 @@
       "record_id": "synthetic-section-150"
     },
     "evidence_valid": true,
-    "duration_ms": 0.475
+    "duration_ms": 0.485
   },
   {
     "case_id": "M1-SQL-151",
@@ -5886,7 +5886,7 @@
       "record_id": "synthetic-section-151"
     },
     "evidence_valid": true,
-    "duration_ms": 0.622
+    "duration_ms": 0.608
   },
   {
     "case_id": "M1-SQL-152",
@@ -5925,7 +5925,7 @@
       "record_id": "synthetic-section-152"
     },
     "evidence_valid": true,
-    "duration_ms": 0.521
+    "duration_ms": 0.485
   },
   {
     "case_id": "M1-SQL-153",
@@ -5964,7 +5964,7 @@
       "record_id": "synthetic-section-153"
     },
     "evidence_valid": true,
-    "duration_ms": 0.482
+    "duration_ms": 0.508
   },
   {
     "case_id": "M1-SQL-154",
@@ -6003,7 +6003,7 @@
       "record_id": "synthetic-section-154"
     },
     "evidence_valid": true,
-    "duration_ms": 0.533
+    "duration_ms": 0.476
   },
   {
     "case_id": "M1-SQL-155",
@@ -6042,7 +6042,7 @@
       "record_id": "synthetic-section-155"
     },
     "evidence_valid": true,
-    "duration_ms": 0.477
+    "duration_ms": 0.527
   },
   {
     "case_id": "M1-SQL-156",
@@ -6081,7 +6081,7 @@
       "record_id": "synthetic-section-156"
     },
     "evidence_valid": true,
-    "duration_ms": 0.503
+    "duration_ms": 0.468
   },
   {
     "case_id": "M1-SQL-157",
@@ -6120,7 +6120,7 @@
       "record_id": "synthetic-section-157"
     },
     "evidence_valid": true,
-    "duration_ms": 0.474
+    "duration_ms": 0.509
   },
   {
     "case_id": "M1-SQL-158",
@@ -6159,7 +6159,7 @@
       "record_id": "synthetic-section-158"
     },
     "evidence_valid": true,
-    "duration_ms": 0.505
+    "duration_ms": 0.458
   },
   {
     "case_id": "M1-SQL-159",
@@ -6198,7 +6198,7 @@
       "record_id": "synthetic-section-159"
     },
     "evidence_valid": true,
-    "duration_ms": 0.496
+    "duration_ms": 0.522
   },
   {
     "case_id": "M1-SQL-160",
@@ -6237,7 +6237,7 @@
       "record_id": "synthetic-section-160"
     },
     "evidence_valid": true,
-    "duration_ms": 0.5
+    "duration_ms": 0.461
   },
   {
     "case_id": "M1-SQL-161",
@@ -6268,7 +6268,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.445
+    "duration_ms": 0.465
   },
   {
     "case_id": "M1-SQL-162",
@@ -6299,7 +6299,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.398
+    "duration_ms": 0.389
   },
   {
     "case_id": "M1-SQL-163",
@@ -6330,7 +6330,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.429
+    "duration_ms": 0.396
   },
   {
     "case_id": "M1-SQL-164",
@@ -6361,7 +6361,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.38
+    "duration_ms": 0.424
   },
   {
     "case_id": "M1-SQL-165",
@@ -6392,7 +6392,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.441
+    "duration_ms": 0.391
   },
   {
     "case_id": "M1-SQL-166",
@@ -6423,7 +6423,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.379
+    "duration_ms": 0.41
   },
   {
     "case_id": "M1-SQL-167",
@@ -6454,7 +6454,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.381
+    "duration_ms": 0.385
   },
   {
     "case_id": "M1-SQL-168",
@@ -6485,7 +6485,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.419
+    "duration_ms": 0.372
   },
   {
     "case_id": "M1-SQL-169",
@@ -6516,7 +6516,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.362
+    "duration_ms": 0.414
   },
   {
     "case_id": "M1-SQL-170",
@@ -6547,7 +6547,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.486
+    "duration_ms": 0.365
   },
   {
     "case_id": "M1-SQL-171",
@@ -6578,7 +6578,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.382
+    "duration_ms": 0.396
   },
   {
     "case_id": "M1-SQL-172",
@@ -6609,7 +6609,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.395
+    "duration_ms": 0.369
   },
   {
     "case_id": "M1-SQL-173",
@@ -6640,7 +6640,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.431
+    "duration_ms": 0.377
   },
   {
     "case_id": "M1-SQL-174",
@@ -6671,7 +6671,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.393
+    "duration_ms": 0.421
   },
   {
     "case_id": "M1-SQL-175",
@@ -6702,7 +6702,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.41
+    "duration_ms": 0.382
   },
   {
     "case_id": "M1-SQL-176",
@@ -6733,7 +6733,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.371
+    "duration_ms": 0.403
   },
   {
     "case_id": "M1-SQL-177",
@@ -6764,7 +6764,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.365
+    "duration_ms": 0.362
   },
   {
     "case_id": "M1-SQL-178",
@@ -6795,7 +6795,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.412
+    "duration_ms": 0.403
   },
   {
     "case_id": "M1-SQL-179",
@@ -6826,7 +6826,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.355
+    "duration_ms": 0.46
   },
   {
     "case_id": "M1-SQL-180",
@@ -6857,7 +6857,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.395
+    "duration_ms": 0.383
   },
   {
     "case_id": "M1-SQL-181",
@@ -6888,7 +6888,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.363
+    "duration_ms": 0.398
   },
   {
     "case_id": "M1-SQL-182",
@@ -6919,7 +6919,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.366
+    "duration_ms": 0.372
   },
   {
     "case_id": "M1-SQL-183",
@@ -6950,7 +6950,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.422
+    "duration_ms": 0.373
   },
   {
     "case_id": "M1-SQL-184",
@@ -6981,7 +6981,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.412
+    "duration_ms": 0.4
   },
   {
     "case_id": "M1-SQL-185",
@@ -7012,7 +7012,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.422
+    "duration_ms": 0.358
   },
   {
     "case_id": "M1-SQL-186",
@@ -7043,7 +7043,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.361
+    "duration_ms": 0.4
   },
   {
     "case_id": "M1-SQL-187",
@@ -7074,7 +7074,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.36
+    "duration_ms": 0.373
   },
   {
     "case_id": "M1-SQL-188",
@@ -7105,7 +7105,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.418
+    "duration_ms": 0.365
   },
   {
     "case_id": "M1-SQL-189",
@@ -7136,7 +7136,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.355
+    "duration_ms": 0.487
   },
   {
     "case_id": "M1-SQL-190",
@@ -7167,7 +7167,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.407
+    "duration_ms": 0.391
   },
   {
     "case_id": "M1-SQL-191",
@@ -7198,7 +7198,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.423
+    "duration_ms": 0.39
   },
   {
     "case_id": "M1-SQL-192",
@@ -7229,7 +7229,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.424
+    "duration_ms": 0.365
   },
   {
     "case_id": "M1-SQL-193",
@@ -7260,7 +7260,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.441
+    "duration_ms": 0.356
   },
   {
     "case_id": "M1-SQL-194",
@@ -7291,7 +7291,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.367
+    "duration_ms": 0.421
   },
   {
     "case_id": "M1-SQL-195",
@@ -7322,7 +7322,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.444
+    "duration_ms": 0.354
   },
   {
     "case_id": "M1-SQL-196",
@@ -7353,7 +7353,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.354
+    "duration_ms": 0.358
   },
   {
     "case_id": "M1-SQL-197",
@@ -7384,7 +7384,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.377
+    "duration_ms": 0.404
   },
   {
     "case_id": "M1-SQL-198",
@@ -7415,7 +7415,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.405
+    "duration_ms": 0.39
   },
   {
     "case_id": "M1-SQL-199",
@@ -7446,7 +7446,7 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.362
+    "duration_ms": 0.409
   },
   {
     "case_id": "M1-SQL-200",
@@ -7477,6 +7477,6 @@
     "fact_correct": null,
     "evidence": {},
     "evidence_valid": false,
-    "duration_ms": 0.405
+    "duration_ms": 0.355
   }
 ]
